@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10251f" />
+  <meta name="description" content="Tree Evolution — grow a species, adapt to a changing ecosystem, and compete across four biomes." />
+  <title>Tree Evolution</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#ecosystem" aria-label="Tree Evolution home">
+        <span class="brand-mark">🌳</span>
+        <span><strong>TREE</strong><b>EVOLUTION</b></span>
+      </a>
+      <div class="account-strip">
+        <div class="level-chip"><span class="level-icon">✦</span><span>LVL <strong id="account-level">1</strong></span></div>
+        <div class="xp-wrap"><div class="xp-label"><span>Evolution XP</span><b id="xp-text">0 / 100</b></div><div class="xp-track"><i id="xp-bar"></i></div></div>
+        <div class="currency"><span>🌰</span><strong id="acorns">0</strong></div>
+        <div class="currency gem"><span>💎</span><strong id="gems">0</strong></div>
+      </div>
+      <button class="icon-button" id="settings-button" aria-label="Settings" title="Settings">⚙</button>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="ecosystem">◈ <span>Ecosystem</span></button>
+      <button class="nav-link" data-view="missions">⚑ <span>Missions</span><i class="nav-dot" id="mission-dot"></i></button>
+      <button class="nav-link" data-view="research">⌘ <span>Research</span></button>
+      <button class="nav-link" data-view="shop">▧ <span>Shop</span></button>
+      <button class="nav-link" data-view="collection">▤ <span>Collection</span></button>
+      <button class="nav-link" data-view="achievements">✧ <span>Achievements</span></button>
+      <button class="nav-link" data-view="profile">◉ <span>Profile</span></button>
+    </nav>
+
+    <main id="main-content">
+      <section id="ecosystem-view" class="view active-view">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR LIVING WORLD</div><h1>Ecosystem <span class="live-tag"><i></i> LIVE SIMULATION</span></h1><p>Every generation is a new chance to adapt. Your trees keep the traits they were born with.</p></div>
+          <div class="match-actions"><label class="difficulty-control"><span>DIFFICULTY</span><select id="difficulty-select" aria-label="Difficulty"></select></label><button class="button ghost" id="new-match-button">↻ New match</button><button class="button primary" id="save-button">↧ Save game</button></div>
+        </div>
+
+        <div class="game-layout">
+          <section class="world-column">
+            <div class="world-card">
+              <div class="world-topline"><div><span class="eyebrow">SHARED ECOSYSTEM</span><h2>The Living Continent</h2></div><div class="world-key"><span><i class="key-player"></i>You</span><span><i class="key-ai"></i>Rivals</span><span><i class="key-wildlife"></i>Wildlife</span></div></div>
+              <div class="canvas-wrap"><canvas id="world-canvas" aria-label="2D side-view ecosystem showing trees across four biomes. Click a tree to inspect it."></canvas><div class="canvas-hint">CLICK A TREE TO INSPECT</div><div class="event-banner" id="event-banner" hidden></div></div>
+              <div class="biome-legend"><div><b>01</b><span>Dense Forest</span></div><div><b>02</b><span>Grassland</span></div><div><b>03</b><span>Wetlands</span></div><div><b>04</b><span>Highlands</span></div></div>
+              <div class="timeline-row"><div class="generation-readout"><span>GENERATION</span><strong id="generation-number">01</strong><small>/ 60</small></div><div class="timer-area"><div class="timer-line"><span id="timer-label">Next generation in</span><strong id="generation-timer">30.0s</strong></div><div class="timer-track"><i id="generation-progress"></i></div></div><div class="match-clock"><span>MATCH TIME</span><strong id="match-time">00:00</strong></div></div>
+              <div class="play-controls"><button class="button primary play-button" id="play-button">▶ Start simulation</button><div class="speed-control" aria-label="Simulation speed"><span>SPEED</span><button class="speed-button active" data-speed="1">1×</button><button class="speed-button" data-speed="2">2×</button><button class="speed-button" data-speed="4">4×</button></div><span class="control-note" id="simulation-status">Ready when you are</span></div>
+            </div>
+
+            <div class="lower-grid">
+              <section class="panel population-panel"><div class="panel-heading"><div><span class="eyebrow">SPECIES OVERVIEW</span><h3>Population</h3></div><span class="subtle-pill" id="total-population">4 trees</span></div><div id="species-list" class="species-list"></div></section>
+              <section class="panel environment-panel"><div class="panel-heading"><div><span class="eyebrow">CURRENT CONDITIONS</span><h3>Environment</h3></div><span class="weather-state" id="weather-state">Clear skies</span></div><div id="environment-list" class="environment-list"></div><div class="wildlife-line"><span>🐦 Birds <b id="bird-count">18</b></span><span>🦌 Herbivores <b id="herbivore-count">12</b></span><span>🐛 Insects <b id="insect-count">24</b></span></div></section>
+            </div>
+          </section>
+
+          <aside class="side-column">
+            <section class="panel score-panel"><div class="panel-heading"><div><span class="eyebrow">RACE TO DOMINANCE</span><h3>Dominance score</h3></div><span class="score-badge">LIVE</span></div><div id="score-list" class="score-list"></div><div class="score-breakdown"><div><span>Population</span><b>40%</b></div><div><span>Territory</span><b>25%</b></div><div><span>Survival</span><b>20%</b></div><div><span>Adaptability</span><b>15%</b></div></div></section>
+
+            <section class="panel evolution-panel"><div class="panel-heading"><div><span class="eyebrow">GENETIC BLUEPRINT</span><h3>Evolution Lab</h3></div><span class="mutation-badge"><span>✦</span> <b id="mutation-points">5</b> pts</span></div><p class="panel-copy">Adjust your species' blueprint. Changes are inherited by new offspring, not existing trees.</p><div class="trait-list" id="trait-list"></div><div class="mutation-footer"><span id="mutation-message">5 mutation points available this generation.</span><button class="button small primary" id="reset-blueprint">Reset</button></div></section>
+
+            <section class="panel selected-panel" id="selected-panel"><div class="panel-heading"><div><span class="eyebrow">FIELD OBSERVATION</span><h3>Tree inspector</h3></div><span class="inspect-icon">⌕</span></div><div id="selected-tree-content" class="selected-empty">Select any tree in the ecosystem to inspect its age, health, traits and generation.</div></section>
+
+            <section class="panel mini-mission"><div class="mini-mission-icon">⚑</div><div><span class="eyebrow">ACTIVE MISSION</span><strong id="mini-mission-title">Grow your first 25 trees</strong><p id="mini-mission-progress">0 / 25 trees grown</p><div class="mini-track"><i id="mini-mission-bar"></i></div></div><button class="text-arrow" data-open-view="missions">View →</button></section>
+          </aside>
+        </div>
+        <div class="disclaimer-line"><span>ⓘ</span> Ecosystem outcomes are simulated. Environmental conditions, trait trade-offs and AI strategies influence every generation.</div>
+      </section>
+
+      <section id="secondary-view" class="view"></section>
+    </main>
+    <footer><span>🌱 TREE EVOLUTION</span><span>Build a species. Shape an ecosystem.</span><span id="save-indicator">Local save enabled</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="modal-icon" id="modal-icon">🌿</div><span class="eyebrow" id="modal-eyebrow">TREE EVOLUTION</span><h2 id="modal-title">A new ecosystem awaits</h2><p id="modal-message"></p><div class="modal-actions" id="modal-actions"></div></section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

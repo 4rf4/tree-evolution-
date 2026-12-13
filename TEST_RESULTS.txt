@@ -1,0 +1,24 @@
+TREE EVOLUTION — VERSION 1.0 TEST NOTES
+
+PASSED
+- JavaScript syntax check: node --check game.js
+- Built-in sanity checks: 14 passed
+- Runtime smoke test with a mocked browser DOM: passed
+- Six secondary screen templates: Missions, Research, Shop, Collection, Achievements and Profile
+- Initial match state: one player tree and three AI competitor trees
+- Trait mutation cost and per-generation mutation-point reset
+- Existing trees retain their inherited traits after the player blueprint changes
+- Player offspring inherit the current player blueprint
+- AI blueprints adapt at generation boundaries; AI offspring inherit the adapted AI blueprint
+- One standard match completed through all 60 generations (1,800 simulation seconds)
+- Final four-species dominance leaderboard and score bounds
+- Local save creation and compatibility migration for older v1 save data
+- HTML parse, no duplicate IDs, local assets found, CSS parse errors: zero
+
+NOT VERIFIED HERE
+- Visual appearance and touch behavior on every Android phone or browser
+- Performance on the user's specific device
+- Long-duration battery, memory and thermal behavior
+- Production-level game balance or commercial release readiness
+
+The smoke test is a code-level and simulation test, not a guarantee that no bugs exist on every device. Run `node smoke-test.cjs` from this folder to repeat the automated checks.
